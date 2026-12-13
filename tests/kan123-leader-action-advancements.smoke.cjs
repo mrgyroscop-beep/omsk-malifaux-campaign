@@ -114,13 +114,13 @@ function fastCastTalent() {
 function advancementFixtures() {
   return [
     {
-      id: "heave-advance",
+      id: "reposition-advance",
       xp: 1,
       tier: 1,
       tableId: "attack-modification",
       recipient: "leader",
-      choiceId: "attack-10-heave",
-      name: "Heave",
+      choiceId: "attack-5-reposition",
+      name: "Reposition",
       resultType: "trigger",
       flip: { card: "10", cheated: false },
       appliesTo: "Breath of Frost",
@@ -184,6 +184,25 @@ async function actionCard(page, name, print = false) {
   try {
     await page.goto(pathToFileURL(appPath).href, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => Boolean(window.MalifauxBuilder));
+    const triggerCatalog = await page.evaluate(() => {
+      const tierOne = window.MalifauxAdvancementData.tier1;
+      const triggers = [
+        ...tierOne.attackModification,
+        ...tierOne.tacticalModification,
+      ].filter((entry) => entry.type === "trigger");
+      return {
+        count: triggers.length,
+        missing: triggers.filter((entry) => !entry.description).map((entry) => entry.id),
+        reposition: triggers.find((entry) => entry.id === "attack-5-reposition")?.description,
+        illumination: triggers.find(
+          (entry) => entry.id === "tactical-red-joker-illumination-of-illios",
+        )?.description,
+      };
+    });
+    assert.equal(triggerCatalog.count, 116);
+    assert.deepEqual(triggerCatalog.missing, []);
+    assert.equal(triggerCatalog.reposition, 'Move this model up to 3".');
+    assert.match(triggerCatalog.illumination, /available pool/);
     await page.evaluate(({ talents, advances }) => {
       window.MalifauxBuilder.replaceState({
         crew: {
@@ -217,9 +236,9 @@ async function actionCard(page, name, print = false) {
 
     const breath = await actionCard(page, "Breath of Frost");
     assert.equal(await breath.locator(".card-trigger").count(), 2);
-    assert.match(await breath.textContent(), /Heave/);
+    assert.match(await breath.textContent(), /Reposition/);
     assert.match(await breath.textContent(), /On Your Heels/);
-    assert.match(await breath.textContent(), /Place the target anywhere within 3/);
+    assert.match(await breath.textContent(), /Move this model up to 3/);
     assert.match(await breath.textContent(), /Place this model into base contact/);
     assert.match(await breath.locator(".action-meta").textContent(), /Stat 7 vs Sp/);
 
@@ -235,6 +254,18 @@ async function actionCard(page, name, print = false) {
     await page.evaluate((saved) => window.MalifauxBuilder.replaceState(saved), roundTrip);
     assert.equal(await page.locator("[data-leader-action-name]").count(), 4);
     assert.equal(await (await actionCard(page, "Breath of Frost")).locator(".card-trigger").count(), 2);
+
+    await page.evaluate((saved) => {
+      const dossier = window.createReadOnlyDossier(saved);
+      dossier.id = "organizerTestDossier";
+      document.body.append(dossier);
+    }, roundTrip);
+    const organizerBreath = page.locator(
+      '#organizerTestDossier [data-print-leader-action="Breath of Frost"]',
+    );
+    assert.match(await organizerBreath.textContent(), /Reposition/);
+    assert.match(await organizerBreath.textContent(), /Move this model up to 3/);
+    await page.locator("#organizerTestDossier").evaluate((dossier) => dossier.remove());
 
     fs.mkdirSync(artifactDir, { recursive: true });
     await page.locator("#leaderActionPreview").screenshot({
@@ -261,7 +292,7 @@ async function actionCard(page, name, print = false) {
       0,
       "Leader-sheet advancement ledger still duplicates embedded actions and triggers.",
     );
-    assert.match(await page.locator(".print-advances").textContent(), /Heave/);
+    assert.match(await page.locator(".print-advances").textContent(), /Reposition/);
     assert.match(await page.locator(".print-advances").textContent(), /Runic Blade/);
     assert.equal(await page.locator("[data-print-leader-action]").count(), 4);
     assert.equal(await page.locator('.print-crew-card-title [data-action-marker="signature"]').count(), 1);

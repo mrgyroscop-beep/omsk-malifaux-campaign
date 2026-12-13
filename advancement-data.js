@@ -142,6 +142,202 @@
     },
   };
 
+  // Index of the Untold, pp. 38–43. Keep these effects with the catalog so
+  // saved advancements can be rehydrated for player and organizer views.
+  const TIER_1_TRIGGER_DESCRIPTIONS = {
+    "attack-1-dismember": "Make a Remains marker in base contact with the target.",
+    "attack-1-ripped-to-shreds":
+      "When resolving, deal 1 damage for each other friendly model the target is engaged with (max of 2).",
+    "attack-1-drink-blood":
+      "When resolving, this model heals an amount equal to the damage suffered by the target.",
+    "attack-1-analyze-weakness": "Target gains an Analyzed token.",
+    "attack-1-heavy-fall":
+      "When resolving, deal +1 damage to the target and move it up to 2\".",
+    "attack-2-finality": "When resolving, this action ignores Shield abilities.",
+    "attack-2-advance": "Move this model 4\" toward the target.",
+    "attack-2-and-stay-there": "Target gains a Perforated token.",
+    "attack-2-marked": "The target gains an Adversary token.",
+    "attack-3-convulsions":
+      "Move the target up to 3\". Then, the target must either discard a card or this model may move it up to 3\".",
+    "attack-3-bowled-over":
+      "Move the target 4\" away, then move this model 4\" toward the target.",
+    "attack-3-collision":
+      "The target and enemy models within {{pulse}}1\" of it are dealt 1 damage.",
+    "attack-3-arcane-jolt":
+      "Remove a token from the target to have the target gain a Slow token.",
+    "attack-4-delay": "Target gains a Slow token.",
+    "attack-4-confusing-feelings": "Target gains an Entranced token.",
+    "attack-4-defensive-reflexes": "This model gains a Shielded token.",
+    "attack-4-auto-repair": "This model heals 1.",
+    "attack-5-infect": "Target gains a Poison token.",
+    "attack-5-reposition": "Move this model up to 3\".",
+    "attack-5-dumbfounded": "Target gains a Craven token.",
+    "attack-5-beautiful-clothes": "Target gains an Entranced token.",
+    "attack-6-drain-magic":
+      "Target discards a card. This model may draw a card and then discard a card.",
+    "attack-6-follow-my-path": "Move an ally engaged with the target up to 3\".",
+    "attack-6-eyes-peeled":
+      "If this model is at elevation 2 or higher, it declares the Prepare action.",
+    "attack-6-buffeted-by-wind":
+      "Move models damaged by this action up to 2\".",
+    "attack-7-draw-their-attention":
+      "A friendly model in this model’s LoS may discard a card to declare the Interact action.",
+    "attack-7-four-leafed-clover":
+      "Make a Scheme marker in base contact with this model.",
+    "attack-7-finisher":
+      "When resolving, deal +1 damage for each token on the target (to a maximum of +2).",
+    "attack-7-field-kit":
+      "After resolving, one friendly model within 3\" of the target heals 1.",
+    "attack-8-blank-stare":
+      "Discard a card. Target gains a Slow token and must discard a card.",
+    "attack-8-aggressive-interrogation":
+      "Target may discard a card. If it does not, this model draws a card.",
+    "attack-8-flaming-aura":
+      "Enemy models within {{pulse}}2\" of the target gain a Burning token.",
+    "attack-8-drink-up": "Target gains a Poison token.",
+    "attack-9-forgetful": "Target discards a random card.",
+    "attack-9-mass-hysteria":
+      "Move models damaged by this action up to 3\".",
+    "attack-9-always-eating":
+      "Remove a marker within 2\" of the target. Draw a card.",
+    "attack-9-draw-out-secrets":
+      "Make a Scheme marker in base contact with the target.",
+    "attack-10-ahhh-my-eye":
+      "When resolving, deal +1 damage and move the target up to 3\".",
+    "attack-10-precise-strike":
+      "When resolving, this attack receives one additional raise.",
+    "attack-10-heave": "Place the target anywhere within 3\" of this model.",
+    "attack-10-wildly-flailing":
+      "After failing, deal 1 damage to the target.",
+    "attack-11-loss-for-words": "Target gains a Stunned token.",
+    "attack-11-on-your-heels":
+      "Place this model into base contact with the target.",
+    "attack-11-critical-strike":
+      "When resolving, this action deals +1 damage to the target.",
+    "attack-11-snails-pace": "Target gains a Staggered token.",
+    "attack-12-maim": "Target gains an Injured token.",
+    "attack-12-accidental-roll-over":
+      "Move this model up to 5\", ignoring other models. Enemy models moved through this way must pass a TN 10 Df duel or be dealt 1 damage and gain a Poison token.",
+    "attack-12-pull-and-drag": "Move the target 3\" toward this model.",
+    "attack-12-sweeping-strike":
+      "A different model within 1\" of the target is dealt the same damage -1.",
+    "attack-13-tactical-advantage":
+      "Declare a tactical action printed on this model’s stat card.",
+    "attack-13-cruelty": "Once per turn. Declare this action again.",
+    "attack-13-pump-action":
+      "Once per activation. Declare a {{missile}} action, even if engaged.",
+    "attack-13-arc":
+      "Once per activation. Declare this action again targeting a different model, drawing range and LoS from the original target.",
+    "attack-13-wild-toss":
+      "Once per turn. Place the target within 5\" and deal 1 damage to it.",
+    "attack-joker-cruel-lessons":
+      "Enemy leader only. After killing, this model gains +1 experience point during this game’s aftermath phase.",
+    "attack-joker-consult-the-bones":
+      "Once per turn. Draw two cards, then discard a card.",
+    "tactical-1-eau-de-bayou": "Target gains an Aura (Staggered) token.",
+    "tactical-1-hey-it-worked": "The target heals 2.",
+    "tactical-1-fix-it": "An ally within 2\" of the target heals 2.",
+    "tactical-1-fuuuuture": "Target gains an Insight token.",
+    "tactical-1-revelation": "This model gains an Insight token.",
+    "tactical-1-hidden-rope":
+      "If this model is within 2\" of climbable terrain, place this model within 4\" and on top of climbable terrain.",
+    "tactical-1-iron-resolve": "Allies within {{pulse}}3\" heal 1.",
+    "tactical-1-price-of-knowledge":
+      "This model may discard a card to draw a card.",
+    "tactical-1-resourceful": "Once per turn. This model may draw a card.",
+    "tactical-2-hasten": "Target gains a Hastened token.",
+    "tactical-2-ive-got-your-back":
+      "Engaged ally only. Target is placed in base contact with this model.",
+    "tactical-2-lethal-aura": "This model gains an Aura (Hazardous) token.",
+    "tactical-2-inner-peace": "This model may declare the Prepare action.",
+    "tactical-3-i-can-dig-it":
+      "Make a Scheme marker in base contact with this model.",
+    "tactical-3-advance": "Move this model 4\" toward the target.",
+    "tactical-3-mend": "Target heals 2.",
+    "tactical-3-preparations": "Target gains a Focused token.",
+    "tactical-4-rot-away":
+      "This model may discard a card to make all opposing players discard a card, if able.",
+    "tactical-4-reposition": "Move this model up to 3\".",
+    "tactical-4-pull-and-drag": "Move the target 3\" toward this model.",
+    "tactical-4-purification": "Remove a token from the target.",
+    "tactical-5-perilous-ground": "Target gains an Aura (Hazardous) token.",
+    "tactical-5-herd-the-pack":
+      "Allies within {{pulse}}2\" of this model may move up to 2\".",
+    "tactical-5-take-a-bow": "Target declares the Interact action.",
+    "tactical-5-fortify": "Target gains a Shielded token.",
+    "tactical-6-unnatural-vigor": "This model heals 2.",
+    "tactical-6-four-leafed-clover":
+      "Make a Scheme marker in base contact with this model.",
+    "tactical-6-eyes-peeled":
+      "If this model is at elevation 2 or higher, it declares the Prepare action.",
+    "tactical-6-visions-of-glamour":
+      "Enemy models within {{pulse}}2\" of this model gain an Entranced token.",
+    "tactical-7-without-warning":
+      "Enemy models within {{pulse}}1\" gain a Stunned token.",
+    "tactical-7-keep-your-distance":
+      "Move enemy models within {{pulse}}1\" of the target 2\" away from the target.",
+    "tactical-7-shrug-off": "Remove one token from this model.",
+    "tactical-7-survival-skills": "This model heals 1.",
+    "tactical-8-wolf-down":
+      "Remove a Scheme marker within 2\". This model heals 2.",
+    "tactical-8-pulled-here-and-there":
+      "Move either this model or the target up to 3\".",
+    "tactical-8-full-steam":
+      "This model’s attack actions receive +1 Skl until the end of this activation.",
+    "tactical-8-catch-a-glimpse":
+      "Look at the top two cards of this model’s fate deck, then place them back in the same order.",
+    "tactical-9-spiked-coffee": "Deal 1 damage to the target. Draw a card.",
+    "tactical-9-quick-reflexes":
+      "Declare this action again, targeting a different model.",
+    "tactical-9-show-of-force":
+      "Deal 1 damage to an enemy model within range.",
+    "tactical-9-maneuver": "Another ally within LoS may move up to 3\".",
+    "tactical-10-quicksand":
+      "Enemy models within {{pulse}}2\" of the target must each pass a TN 13 Sp duel or gain a Staggered token.",
+    "tactical-10-erase-their-legacy":
+      "Remove all enemy Scheme markers within {{pulse}}2\" of the target.",
+    "tactical-10-focused-cleansing":
+      "This model heals 2 and may remove a token from itself.",
+    "tactical-10-enchant": "Target gains an Impact token.",
+    "tactical-11-soulfire":
+      "Enemy models within {{pulse}}3\" must pass a TN 13 Wp duel or be dealt 2 damage.",
+    "tactical-11-never-tell-me-the-odds":
+      "Enemy models within {{pulse}}2\" must pass a TN 10 Wp duel or gain a Slow token.",
+    "tactical-11-secret-beneath-the-rib":
+      "Place the top card of this model’s discard pile on top of its fate deck.",
+    "tactical-11-forethought": "This model gains an Adaptable token.",
+    "tactical-12-prioritize":
+      "Draw a card of value 3 or less from your discard pile.",
+    "tactical-12-vanish": "Place this model within 4\".",
+    "tactical-12-retrace-steps":
+      "Once per activation. This model may declare a non-Charge general action.",
+    "tactical-12-pass-through": "Move this model up to 5\".",
+    "tactical-13-looks-edible": "Once per turn. Draw a card.",
+    "tactical-13-coordinated-attack":
+      "Another friendly model may declare a {{melee}} action targeting the same model.",
+    "tactical-13-overwhelming-aggression":
+      "Once per activation. This model may declare a {{melee}} action.",
+    "tactical-13-swap-stories":
+      "Once per activation. Remove a token from the target. Draw a card.",
+    "tactical-13-blood-for-power":
+      "This model may be dealt 3 damage to gain a Fast token.",
+    "tactical-red-joker-illumination-of-illios":
+      "Your opponent must tell you one of the schemes from their available pool they did not select.",
+    "tactical-black-joker-darkness-of-delios":
+      "You may abandon your scheme without showing it to your opponent and immediately choose a new scheme from its next available schemes.",
+  };
+
+  function withTriggerDescriptions(options) {
+    return options.map((option) =>
+      option.type === "trigger"
+        ? {
+            ...option,
+            description: TIER_1_TRIGGER_DESCRIPTIONS[option.id] || option.description || "",
+          }
+        : option,
+    );
+  }
+
   const ATTACK_MODIFICATION_OPTIONS = [
     { id: "attack-1-dismember", value: 1, suit: "crow", type: "trigger", name: "Dismember", page: 38 },
     { id: "attack-1-ripped-to-shreds", value: 1, suit: "mask", type: "trigger", name: "Ripped to Shreds", page: 38 },
@@ -1102,8 +1298,8 @@
     xpThresholds: deepFreeze(XP_THRESHOLDS),
     tables: deepFreeze(TABLES),
     tier1: deepFreeze({
-      attackModification: ATTACK_MODIFICATION_OPTIONS,
-      tacticalModification: TACTICAL_MODIFICATION_OPTIONS,
+      attackModification: withTriggerDescriptions(ATTACK_MODIFICATION_OPTIONS),
+      tacticalModification: withTriggerDescriptions(TACTICAL_MODIFICATION_OPTIONS),
     }),
     tier2: deepFreeze({
       actions: TIER_2_ACTIONS,
